@@ -85,6 +85,7 @@ MTLX_ATTR_DECLARE_BEGIN
     AttributeKey<Bool> disableAttr;
     AttributeKey<IN_TYPE> defaultAttr;
     AttributeKey<String> fileAttr;
+    AttributeKey<Int> attrGamma;
     AttributeKey<Int> filtertypeAttr;
     AttributeKey<Int> frameendactionAttr;
     AttributeKey<Int> frameoffsetAttr;
@@ -98,6 +99,12 @@ MTLX_ATTR_DEFINE_BEGIN
     disableAttr = sceneClass.declareAttribute<Bool>("disable", 0, FLAGS_NONE, INTERFACE_GENERIC, {});
     defaultAttr = sceneClass.declareAttribute<IN_TYPE>("default", IN_DEFAULT, FLAGS_BINDABLE, INTERFACE_GENERIC, {});
     fileAttr = sceneClass.declareAttribute<String>("file", FLAGS_NONE, INTERFACE_GENERIC, {});
+    attrGamma = sceneClass.declareAttribute<Int>("gamma", 3, FLAGS_ENUMERABLE, INTERFACE_GENERIC, {});
+        sceneClass.setEnumValue(attrGamma, 0, "off");
+        sceneClass.setEnumValue(attrGamma, 1, "on");
+        sceneClass.setEnumValue(attrGamma, 2, "auto");
+        sceneClass.setEnumValue(attrGamma, 3, "usd");
+        sceneClass.setMetadata(attrGamma, "comment", "Gamma decoding of the image (off - 0, on - 1, auto - 2, usd - 3). Auto decodes 8-bit images; usd decodes 8-bit images unless they have a single channel. Set from a MaterialX image's colorspace: on for srgb_texture, off for linear.");
     filtertypeAttr = sceneClass.declareAttribute<Int>("filtertype", 0, FLAGS_ENUMERABLE, INTERFACE_GENERIC, {});
         sceneClass.setEnumValue(filtertypeAttr, 0, "closest");
         sceneClass.setEnumValue(filtertypeAttr, 2, "cubic");
@@ -190,7 +197,7 @@ SHADER_NAME::update()
     moonray::shading::WrapType wrapT = moonray::shading::WrapType::Periodic;
 
     // Update BasicTexture and make sure it is valid
-    if (hasChanged(fileAttr)) {
+    if (hasChanged(fileAttr) || hasChanged(attrGamma)) {
         std::string errorStr;
 
         std::string filename = get(fileAttr);
@@ -208,7 +215,7 @@ SHADER_NAME::update()
             if (!mUdimTexture->update(this,
                                       sLogEventRegistry,
                                       filename,
-                                      static_cast<ispc::TEXTURE_GammaMode>(3), // auto gamma correction
+                                      static_cast<ispc::TEXTURE_GammaMode>(get(attrGamma)),
                                       wrapS,
                                       wrapT,
                                       true, // use default color
@@ -233,7 +240,7 @@ SHADER_NAME::update()
             }
 
             if (!mTexture->update(get(fileAttr),
-                                  static_cast<ispc::TEXTURE_GammaMode>(3), // auto gamma correction
+                                  static_cast<ispc::TEXTURE_GammaMode>(get(attrGamma)),
                                   wrapS,
                                   wrapT,
                                   true, // use default color

@@ -1,6 +1,19 @@
 {
     "attributes" :
     {
+        "attrGamma": {
+            "name": "gamma",
+            "type": "Int",
+            "default": "3",
+            "flags": "FLAGS_ENUMERABLE",
+            "enum": {
+                "off": "0",
+                "on": "1",
+                "auto": "2",
+                "usd": "3"
+            },
+            "comment": "Gamma decoding of the image (off - 0, on - 1, auto - 2, usd - 3). Auto decodes 8-bit images; usd decodes 8-bit images unless they have a single channel. Set from a MaterialX image's colorspace: on for srgb_texture, off for linear."
+        },
         "defaultAttr" :
         {
             "default" : "Rgba(0.0f, 0.0f, 0.0f, 0.0f)",

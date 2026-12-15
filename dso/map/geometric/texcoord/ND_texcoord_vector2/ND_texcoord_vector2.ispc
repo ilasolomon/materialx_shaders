@@ -44,7 +44,8 @@ sample(const uniform Map *            uniform  map,
             outValue = state.mSt;
         }
     }
-    return Color_ctor(outValue.x, -outValue.y, 0.0f);
+    // Gaffer : MaterialX texcoords are (u, v), see ND_texcoord_vector2.cc.
+    return Color_ctor(outValue.x, outValue.y, 0.0f);
 }
 
 DEFINE_MAP_SHADER(ND_texcoord_vector2, sample)

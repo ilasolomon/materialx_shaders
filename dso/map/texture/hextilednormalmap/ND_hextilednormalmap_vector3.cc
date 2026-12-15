@@ -107,7 +107,7 @@ ND_hextilednormalmap_vector3::update()
     moonray::shading::WrapType wrapT = moonray::shading::WrapType::Periodic;
 
     // Update BasicTexture and make sure it is valid
-    if (hasChanged(fileAttr)) {
+    if (hasChanged(fileAttr) || hasChanged(attrGamma)) {
         std::string errorStr;
 
         if (!mTexture) {
@@ -116,7 +116,7 @@ ND_hextilednormalmap_vector3::update()
         }
 
         if (!mTexture->update(get(fileAttr),
-                              static_cast<ispc::TEXTURE_GammaMode>(3), // auto gamma correction
+                              static_cast<ispc::TEXTURE_GammaMode>(get(attrGamma)),
                               wrapS,
                               wrapT,
                               true, // use default color

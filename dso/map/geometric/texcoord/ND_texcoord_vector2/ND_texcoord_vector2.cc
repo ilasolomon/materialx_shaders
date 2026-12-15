@@ -84,6 +84,8 @@ ND_texcoord_vector2::sample(const Map* self, moonray::shading::TLState *tls,
             outValue = state.getSt();
         }
     }
-    *sample = Color(outValue.x, -outValue.y, 0.0f);
+    // Gaffer : MaterialX texcoords are (u, v), as the image nodes expect when their
+    // texcoord is left unconnected. Negating v flipped images fed from this node.
+    *sample = Color(outValue.x, outValue.y, 0.0f);
 }
 
