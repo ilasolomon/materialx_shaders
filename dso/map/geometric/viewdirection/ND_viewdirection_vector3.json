@@ -1,0 +1,20 @@
+{
+    "attributes" : 
+    {
+	    "spaceAttr" : 
+	    {
+		    "default" : 2,
+		    "enum" : 
+		    {
+			    "model" : 0,
+			    "object" : 1,
+			    "world" : 2
+		    },
+		    "flags" : "FLAGS_ENUMERABLE",
+		    "name" : "space",
+		    "type" : "Int"
+	    }
+    },
+    "name" : "ND_viewdirection_vector3",
+    "type" : "Map"
+}
