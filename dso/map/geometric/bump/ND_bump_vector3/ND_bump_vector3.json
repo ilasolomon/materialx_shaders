@@ -1,6 +1,14 @@
 {
     "attributes" : 
     {
+        "bitangentAttr" : 
+        {
+            "comment" : "Surface bitangent vector, defaults to the cross product of the normal and the tangent.",
+            "flags" : "FLAGS_BINDABLE",
+            "label" : "Bitangent",
+            "name" : "bitangent",
+            "type" : "Vec3f"
+        },
         "disableAttr" : 
         {
             "default" : 0,
@@ -27,7 +35,7 @@
         "scaleAttr" : 
         {
             "comment" : "Scalar to adjust the height amount.",
-            "default" : "0.0f",
+            "default" : "1.0f",
             "flags" : "FLAGS_BINDABLE",
             "label" : "Scale",
             "name" : "scale",

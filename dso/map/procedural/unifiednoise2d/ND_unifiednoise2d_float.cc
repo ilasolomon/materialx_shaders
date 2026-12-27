@@ -73,7 +73,8 @@ ND_unifiednoise2d_float::sample(const Map* self, moonray::shading::TLState *tls,
     const Int octaves = evalInt(me, octavesAttr, tls, state);
     const Float lacunarity = evalFloat(me, lacunarityAttr, tls, state);
     const Float diminish = evalFloat(me, diminishAttr, tls, state);
-    const Int type = evalInt(me, typeAttr, tls, state);
+    // `type` is an enumeration, not bindable : read it as the 3D noise does.
+    const Int type = me->get(typeAttr);
 
     // Apply frequency and offset transformations
     Vec2f transformedTexcoord = (texcoord * freq) + offset;
