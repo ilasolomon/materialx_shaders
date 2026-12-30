@@ -27,7 +27,7 @@ using namespace scene_rdl2::rdl2;
 #elif STRING_CMP(VARIANT,color4)
 #define IN_TYPE Rgba
 #define IN_DEFAULT Rgba(IN_DEFAULT_FLOAT,IN_DEFAULT_FLOAT,IN_DEFAULT_FLOAT,IN_DEFAULT_FLOAT)
-#define OUT_TYPE TYPE_RGBA
+#define OUT_TYPE TYPE_RGB
 
 #elif STRING_CMP(VARIANT,vector2)
 #define IN_TYPE Vec2f
@@ -42,7 +42,7 @@ using namespace scene_rdl2::rdl2;
 #elif STRING_CMP(VARIANT,vector4)
 #define IN_TYPE Vec4f
 #define IN_DEFAULT Vec4f(IN_DEFAULT_FLOAT,IN_DEFAULT_FLOAT,IN_DEFAULT_FLOAT,IN_DEFAULT_FLOAT)
-#define OUT_TYPE TYPE_VEC4F
+#define OUT_TYPE TYPE_RGB
 
 
 #elif defined(VARIANT)

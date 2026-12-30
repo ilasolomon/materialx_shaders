@@ -17,7 +17,7 @@
         {
             "default" : "Vec2f(0.0f, 0.0f)",
             "flags" : "FLAGS_BINDABLE",
-            "name" : "valuelt",
+            "name" : "valuetl",
             "type" : "Vec2f"
         },
         "valuetrAttr" : 

@@ -10,7 +10,6 @@ find_program(GENERATE_PYTHON_CREATE_FUNCTIONS generate_python_create_functions
 find_program(USDRECORD usdrecord)
 	 
 include(OMR_PackageVersion)  # Sets versionString, projectString and PACKAGE_NAME
-include(OMR_Platform)        # Sets platformString and platformStringShort
 
 set(languages LANGUAGES CXX)
 if(NOT CMAKE_XCODE_BUILD_SYSTEM)
@@ -21,11 +20,15 @@ project(${projectString}
         VERSION ${versionString}
         ${languages})
 
+include(OMR_Platform) # Needs project(), to know the platform
+
 string(TOUPPER ${PROJECT_NAME} PROJECT_NAME_UPPER)
 list(APPEND CMAKE_MESSAGE_CONTEXT ${PROJECT_NAME})
 list(APPEND CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/cmake)
 
-include(PatsTest)
+if(NOT IsWindowsPlatform)
+    include(PatsTest)
+endif()
 
 if(CMAKE_PROJECT_NAME STREQUAL PROJECT_NAME)
     include(CTest)
@@ -111,7 +114,7 @@ endif()
 
 # Create include/${PACKAGE_NAME} link in the build directory for generated headers.
 file(MAKE_DIRECTORY ${PROJECT_BINARY_DIR}/include)
-file(CREATE_LINK ../lib ${PROJECT_BINARY_DIR}/include/${PACKAGE_NAME} SYMBOLIC)
+omr_include_links(${PACKAGE_NAME})
 
 include(${PROJECT_NAME}CompileDefinitions)
 include(${PROJECT_NAME}CompileFeatures)
@@ -124,8 +127,10 @@ include(SConscriptStub)
 # ================================================
 add_subdirectory(lib)
 add_subdirectory(dso)
-add_subdirectory(mod)
-add_subdirectory(tests)
+if(NOT IsWindowsPlatform) # \todo These need the scene_rdl2 Python module, and hd_usd2rdl
+    add_subdirectory(mod)
+    add_subdirectory(tests)
+endif()
 if(GLD STREQUAL "$ENV{STUDIO}")
     set(SDKScript_template "##-*-python-*-\n\nImport('env')\n\nenv.GatherProxies()\n")
     file(WRITE ${CMAKE_BINARY_DIR}/SDKScript ${SDKScript_template})

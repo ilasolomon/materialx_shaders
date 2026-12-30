@@ -58,9 +58,9 @@
 #define VALUE_DEFAULT Mat4f_ctor(1.0f,0.0f,0.0f,0.0f, 0.0f,1.0f,0.0f,0.0f, 0.0f,0.0f,1.0f,0.0f, 0.0f,0.0f,0.0f,1.0f)
 
 #elif STRING_CMP(VARIANT,boolean)
-#define VALUE_TYPE Int
-#define VALUE_ATTRKEY IntAttrKeyISPC
-#define VALUE_DEFAULT 0
+#define VALUE_TYPE Bool
+#define VALUE_ATTRKEY BoolAttrKeyISPC
+#define VALUE_DEFAULT false
 
 #elif STRING_CMP(VARIANT,integer)
 #define VALUE_TYPE Int
@@ -74,11 +74,7 @@
 #error VARIANT isn't set
 #endif
 
-#if STRING_CMP(VALUE_TYPE,Bool)
-#define VALUE_EVAL evalInt
-#else
 #define VALUE_EVAL CONCAT2(eval,VALUE_TYPE)
-#endif
 
 //
 // Handle low and high clamping types

@@ -325,6 +325,8 @@ SHADER_NAME::sample(const Map* self,
                                       st,
                                       derivatives);
     } else {
+        // OIIO texture flip
+        st.y = 1.f - st.y;
         tx = me->mTexture->sample(tls,
                                   state,
                                   st,

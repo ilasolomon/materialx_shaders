@@ -46,6 +46,17 @@ function(${PROJECT_NAME}_cxx_compile_options target)
                 -Wno-uninitialized              # Disable warning for Interpolater
                 -Wno-register                   # Flex uses deprecated register keyword
         )
+    elseif (CMAKE_CXX_COMPILER_ID STREQUAL "MSVC") # quoted, as MSVC is also a variable
+        target_compile_options(${target}
+            PRIVATE
+                /arch:AVX2                      # Specify the name of the target architecture
+                /bigobj                         # Allow more than 65,536 sections in an object file
+                /Zc:__cplusplus                 # Report the C++ standard in use
+                /Zc:preprocessor                # Standard behaviour for variadic macros
+                /utf-8
+                /D_ENABLE_EXTENDED_ALIGNED_STORAGE # Let std::aligned_storage align to more than 16 bytes
+                /wd4005 /wd4068 /wd4141 /wd4244 /wd4251 /wd4267 /wd4275 /wd4305 /wd4996
+        )
     elseif (CMAKE_CXX_COMPILER_ID STREQUAL Intel)
         target_compile_options(${target}
             # TODO: Some if not all of these should probably be PUBLIC
@@ -159,5 +170,9 @@ function(${PROJECT_NAME}_ispc_compile_options target)
                     --opt=disable-assertions        # disable all of the assertions
                 >
         )
+        if(IsWindowsPlatform)
+            # ISPC's objects don't name the C runtime they need, as Microsoft's compiler's do.
+            target_link_libraries(${target} PRIVATE msvcrt vcruntime ucrt)
+        endif()
     endif()
 endfunction()

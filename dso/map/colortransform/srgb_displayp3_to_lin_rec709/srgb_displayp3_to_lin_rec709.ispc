@@ -75,9 +75,10 @@ varying IN_TYPE doSrgbDisplayp3ToLinRec709(varying IN_TYPE inValue)
     varying float g = linearP3.g;
     varying float b = linearP3.b;
 
-    outValue.r = m00 * r + m01 * g + m02 * b;
-    outValue.g = m10 * r + m11 * g + m12 * b;
-    outValue.b = m20 * r + m21 * g + m22 * b;
+    // Like MaterialX, multiply a row vector by the matrix
+    outValue.r = m00 * r + m10 * g + m20 * b;
+    outValue.g = m01 * r + m11 * g + m21 * b;
+    outValue.b = m02 * r + m12 * g + m22 * b;
 
     return outValue;
 }
