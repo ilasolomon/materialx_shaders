@@ -95,7 +95,7 @@ sample(const uniform Map*            uniform map,
 
     varying Vec3f B;
     if (me->mBitangentUseDefault) {
-        B = normalize(cross(T, N));
+        B = normalize(cross(N, T));
     } else {
         B = evalVec3f(map, tls, state, bitangentAttr);
     }

@@ -132,7 +132,7 @@ ND_bump_vector3::sample(const Map* self, moonray::shading::TLState *tls,
 
     Vec3f B;
     if (me->mIspc.bitangentUseDefault) {
-        B = normalize(cross(T, N));
+        B = normalize(cross(N, T));
     } else {
         B = evalVec3f(me, bitangentAttr, tls, state);
     }
