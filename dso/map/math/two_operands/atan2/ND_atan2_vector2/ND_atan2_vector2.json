@@ -9,16 +9,18 @@
 		},
 		"in1Attr" : 
 		{
+			"aliases" : [ "in1" ],
 			"default" : "Vec2f(0.0,0.0)",
 			"flags" : "FLAGS_BINDABLE",
-			"name" : "in1",
+			"name" : "iny",
 			"type" : "Vec2f"
 		},
 		"in2Attr" : 
 		{
+			"aliases" : [ "in2" ],
 			"default" : "Vec2f(1.0,1.0)",
 			"flags" : "FLAGS_BINDABLE",
-			"name" : "in2",
+			"name" : "inx",
 			"type" : "Vec2f"
 		}
 	},

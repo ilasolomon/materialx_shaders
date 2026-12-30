@@ -150,6 +150,19 @@ using namespace scene_rdl2::rdl2;
 #define RETURN_TYPE IN1_TYPE
 #endif
 
+// atan2's inputs have MaterialX 1.39's names. The older ones still work.
+#if STRING_CMP(OPERATION,atan2)
+#define IN1_NAME "iny"
+#define IN2_NAME "inx"
+#define IN1_ALIASES {"in1"}
+#define IN2_ALIASES {"in2"}
+#else
+#define IN1_NAME "in1"
+#define IN2_NAME "in2"
+#define IN1_ALIASES {}
+#define IN2_ALIASES {}
+#endif
+
 //
 // start of attributes.cc
 //
@@ -165,8 +178,8 @@ MTLX_ATTR_DECLARE_END
 
 MTLX_ATTR_DEFINE_BEGIN
     disableAttr = sceneClass.declareAttribute<Bool>("disable", 0, FLAGS_NONE, INTERFACE_GENERIC, {});
-    in1Attr = sceneClass.declareAttribute<IN1_TYPE>("in1", IN1_DEFAULT, FLAGS_BINDABLE, INTERFACE_GENERIC, {});
-    in2Attr = sceneClass.declareAttribute<IN2_TYPE>("in2", IN2_DEFAULT, FLAGS_BINDABLE, INTERFACE_GENERIC, {});
+    in1Attr = sceneClass.declareAttribute<IN1_TYPE>(IN1_NAME, IN1_DEFAULT, FLAGS_BINDABLE, INTERFACE_GENERIC, IN1_ALIASES);
+    in2Attr = sceneClass.declareAttribute<IN2_TYPE>(IN2_NAME, IN2_DEFAULT, FLAGS_BINDABLE, INTERFACE_GENERIC, IN2_ALIASES);
 MTLX_ATTR_DEFINE_END
 
 //
