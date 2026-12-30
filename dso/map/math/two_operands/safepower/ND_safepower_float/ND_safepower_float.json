@@ -16,7 +16,7 @@
 		},
 		"in2Attr" : 
 		{
-			"default" : "0.0f",
+			"default" : "1.0f",
 			"flags" : "FLAGS_BINDABLE",
 			"name" : "in2",
 			"type" : "Float"
