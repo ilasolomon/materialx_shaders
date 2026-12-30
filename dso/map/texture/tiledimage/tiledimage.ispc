@@ -121,7 +121,7 @@ sample(const uniform Map*            uniform map,
 
     const varying Vec2f tiling = evalVec2f(map, tls, state, uvtilingAttr);
     const varying Vec2f offset = evalVec2f(map, tls, state, uvoffsetAttr);
-    varying Vec2f st = texcoordValue * tiling + offset;
+    varying Vec2f st = texcoordValue * tiling - offset;
     varying Col4f tx;
 
     if (me->mUdimTexture) {

@@ -25,23 +25,31 @@ rotate2d(const Vec2f& uv, float r)
     varying float sintheta, costheta;
     sincos(theta, &sintheta, &costheta);
 
-    return Vec2f_ctor(uv.x * costheta - uv.y * sintheta,
-                      uv.x * sintheta + uv.y * costheta);
+    return Vec2f_ctor(uv.x * costheta + uv.y * sintheta,
+                      uv.y * costheta - uv.x * sintheta);
+}
+
+// Like MaterialX's OSL code, gives 0 for a scale of 0
+Vec2f
+unscale(const Vec2f& uv, const Vec2f& s)
+{
+    return Vec2f_ctor(s.x == 0.0f ? 0.0f : uv.x / s.x,
+                       s.y == 0.0f ? 0.0f : uv.y / s.y);
 }
 
 Vec2f 
 transform_SRT(const Vec2f& uv, const Vec2f& p, const Vec2f& s, float r, const Vec2f& o)
 {
-    // Performs -pivot, scale, rotate, translate, +pivot
-    return rotate2d((uv - p) * s, r) + o + p;
+    // Moves the texture, so the coordinates get the inverse of each step
+    return rotate2d(unscale(uv - p, s), r) - o + p;
 }
 
 Vec2f 
 transform_TRS(const Vec2f& uv, const Vec2f& p, const Vec2f& s, float r, const Vec2f& o)
 {
-    // Performs -pivot, translate, rotate, scale, +pivot
-    // which does not introduce texture shear
-    return rotate2d(uv - p + o, r) * s + p;
+    // Moves the texture, so the coordinates get the inverse of each step.
+    // This order does not introduce texture shear.
+    return unscale(rotate2d(uv - p - o, r), s) + p;
 }
 
 static Color

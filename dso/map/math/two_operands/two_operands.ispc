@@ -120,7 +120,8 @@ float doOperation(varying float& in1, varying float& in2)
 #elif STRING_CMP(OPERATION,divide)
     return in1 / in2;
 #elif STRING_CMP(OPERATION,modulo)
-    return fmod(in1, in2);
+    // takes the sign of in2, unlike fmod()
+    return in2 == 0.0f ? 0.0f : in1 - in2 * floor(in1 / in2);
 #elif STRING_CMP(OPERATION,atan2)
     return atan2(in1, in2);
 #elif STRING_CMP(OPERATION,power)

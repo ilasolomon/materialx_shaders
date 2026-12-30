@@ -83,6 +83,8 @@ struct SHADER_NAME {
     uniform Color mDefaultColor;
     uniform AddressModeType mUAddressMode;
     uniform AddressModeType mVAddressMode;
+    uniform bool mUConstant; // the default value outside 0..1
+    uniform bool mVConstant;
 };
 ISPC_UTIL_EXPORT_UNIFORM_STRUCT_TO_HEADER(SHADER_NAME);
 
@@ -122,6 +124,19 @@ sample(const uniform Map*            uniform map,
         texcoordValue = evalVec2f(map, tls, state, texcoordAttr);
     }
 
+    if ((me->mUConstant && (texcoordValue.x < 0.0f || texcoordValue.x > 1.0f)) ||
+        (me->mVConstant && (texcoordValue.y < 0.0f || texcoordValue.y > 1.0f))) {
+        const varying IN_TYPE d = IN_EVAL(map, tls, state, defaultAttr);
+#if STRING_CMP(IN_TYPE,Float)
+        return Color_ctor(d, d, d);
+#elif STRING_CMP(IN_TYPE,Vec2f)
+        return Color_ctor(d.x, d.y, 0.0f);
+#elif STRING_CMP(IN_TYPE,Vec3f)
+        return Color_ctor(d.x, d.y, d.z);
+#else
+        return d;
+#endif
+    }
 
     varying float derivatives[4] = {0.f, 0.f, 0.f, 0.f};
 

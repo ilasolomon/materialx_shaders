@@ -101,7 +101,7 @@ sample(const uniform Map*            uniform map,
         outValue = inValue;
     } else {
 #if STRING_CMP(VARIANT,vector2M3)
-        outValue = asVec2f(transformVector(asMat4f(matValue), asVec3f(inValue)));
+        outValue = asVec2f(transformVector(asMat4f(matValue), Vec3f_ctor(inValue.x, inValue.y, 1.0f))); // 1 applies the translation
 #elif STRING_CMP(VARIANT,vector3)
         outValue = transformVector(asMat4f(matValue), inValue);
 #elif STRING_CMP(VARIANT,vector3M4)

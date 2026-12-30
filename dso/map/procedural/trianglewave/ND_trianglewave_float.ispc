@@ -18,8 +18,8 @@ sample(const uniform Map *            uniform  map,
 {
     const uniform ND_trianglewave_float* uniform me = MAP_GET_ISPC_CPTR(ND_trianglewave_float, map);
     varying float inValue = evalInAttr(map, tls, state);
-    varying float t = 2.0f * (inValue - floor(inValue));
-    varying float out = (t < 1.0f) ? t : 2.0f-t;
+    varying float t = inValue - floor(inValue);
+    varying float out = (t < 0.5f) ? t : 1.0f-t; // peaks at 0.5, as in MaterialX
     return Color_ctor(out);
 }
 

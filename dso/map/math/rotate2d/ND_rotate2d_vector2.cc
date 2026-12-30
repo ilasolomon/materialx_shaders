@@ -54,8 +54,8 @@ ND_rotate2d_vector2::sample(const Map* self, moonray::shading::TLState *tls,
         float sintheta, costheta;
         scene_rdl2::math::sincos(theta, &sintheta, &costheta);
 
-        outValue = Vec2f(inValue.x * costheta - inValue.y * sintheta,
-                         inValue.x * sintheta + inValue.y * costheta);
+        outValue = Vec2f(inValue.x * costheta + inValue.y * sintheta,
+                         inValue.y * costheta - inValue.x * sintheta);
     }
     *sample = Color(outValue.x, outValue.y, 0.0f);
 }

@@ -122,9 +122,12 @@ doAdobergbToLinRec709(IN_TYPE inValue)
     linearAdobeRgb.g = scene_rdl2::math::pow(linearAdobeRgb.g, gamma);
     linearAdobeRgb.b = scene_rdl2::math::pow(linearAdobeRgb.b, gamma);
     
-    // Adobe RGB and Rec.709 share the same primaries (both D65 white point)
-    // so no matrix transformation is needed, only gamma decode
-    return linearAdobeRgb;
+    // Step 2: Convert to the Rec.709 primaries
+    // The primaries differ in green. Row vector times MaterialX's matrix.
+    IN_TYPE outValue = linearAdobeRgb;
+    outValue.r = 1.39835574f * linearAdobeRgb.r - 0.398355744f * linearAdobeRgb.g;
+    outValue.b = 1.04292899f * linearAdobeRgb.b - 0.0429289893f * linearAdobeRgb.g;
+    return outValue;
 }
 
 void

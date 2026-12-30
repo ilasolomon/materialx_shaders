@@ -87,7 +87,7 @@ sample(const uniform Map*            uniform map,
     varying IN_TYPE valuer = IN_EVAL(map, tls, state, valuerAttr);
 
     const varying Vec2f texcoord = me->texcoordUseDefault ? state.mSt : evalTexcoordAttr(map, tls, state);
-    varying float u = texcoord.x;
+    varying float u = clamp(texcoord.x, 0.0f, 1.0f);
 
     varying IN_TYPE out = me->disableMode ? OUT_DEFAULT : lerp(valuel, valuer, u);
 

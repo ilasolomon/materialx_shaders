@@ -37,23 +37,14 @@ sample(const uniform Map *            uniform  map,
     if (me->disableMode) {
         outValue = inValue;
     } else {
-        // Compute refraction using Snell's law
-        // R = eta * I - (eta * cos(theta_i) + cos(theta_t)) * N
-        // where eta = 1/ior (ratio of indices of refraction)
-        // cos(theta_i) = -dot(N, I)
-        // cos(theta_t) = sqrt(1 - eta^2 * (1 - cos(theta_i)^2))
-        
-        varying float eta = 1.0f / iorValue;
-        varying float cosI = -dot(normalValue, inValue);
-        varying float sinT2 = eta * eta * (1.0f - cosI * cosI);
-        
-        // Check for total internal reflection
-        if (sinT2 > 1.0f) {
-            // Total internal reflection - return reflection
-            outValue = inValue - 2.0f * dot(inValue, normalValue) * normalValue;
+        // MaterialX's formula, where ior is already the ratio of the two indices
+        // of refraction, and total internal reflection gives a zero vector
+        varying float NdotI = dot(inValue, normalValue);
+        varying float k = 1.0f - iorValue * iorValue * (1.0f - NdotI * NdotI);
+        if (k < 0.0f) {
+            outValue = Vec3f_ctor(0.0f, 0.0f, 0.0f);
         } else {
-            varying float cosT = sqrt(1.0f - sinT2);
-            outValue = eta * inValue + (eta * cosI - cosT) * normalValue;
+            outValue = iorValue * inValue - (iorValue * NdotI + sqrt(k)) * normalValue;
         }
     }
     return Color_ctor(outValue.x, outValue.y, outValue.z);

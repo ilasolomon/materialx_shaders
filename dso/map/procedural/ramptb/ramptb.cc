@@ -145,10 +145,11 @@ SHADER_NAME::sample(const Map* self, moonray::shading::TLState *tls,
     const IN_TYPE valuet = IN_EVAL(me, valuetAttr, tls, state);
 
     const Vec2f texcoord = me->mIspc.texcoordUseDefault ? state.getSt() : evalVec2f(me, texcoordAttr, tls, state);
-    const float v = texcoord.y;
+    const float v = clamp(texcoord.y, 0.0f, 1.0f);
 
-    // Note: the v-coordinate requires an OIIO-related flip, v -> 1-v. 
-    // Instead of evaluating 1-v, we simply swap the relevant args of the lerp() call below.
+    // Note: v = 0 is the top here, as in MaterialX 1.39.4 and before; 1.39.5 has it at the bottom.
+    // Gaffer swaps the top and bottom inputs to account for this, so the two must change together.
+    // As in MaterialX, the values hold outside 0..1.
 
     IN_TYPE out = me->mIspc.disableMode ? OUT_DEFAULT : lerp(valuet, valueb, v);
 

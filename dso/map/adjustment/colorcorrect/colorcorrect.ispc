@@ -63,6 +63,14 @@ extern uniform FloatAttrKeyISPC* uniform contrastAttr;
 extern uniform FloatAttrKeyISPC* uniform contrastpivotAttr;
 extern uniform FloatAttrKeyISPC* uniform exposureAttr;
 
+// Keeps the sign, as MaterialX's range does
+static varying float
+signedPow(varying float x, varying float y)
+{
+    if (x == 0.0f) return 0.0f;
+    return x < 0.0f ? -pow(-x, y) : pow(x, y);
+}
+
 varying IN_TYPE
 colorCorrect(varying IN_TYPE inValue,
              varying float hue,
@@ -79,6 +87,43 @@ colorCorrect(varying IN_TYPE inValue,
     // Extract RGB components for color3/color4
     Color inColor = Color_ctor(outValue.r, outValue.g, outValue.b);
     
+    // The steps and their order are those of MaterialX's node graph
+
+    // Apply hue
+    if (hue != 0.0f) {
+        Color hsvColor = rgbToHsv(inColor);
+        hsvColor.r += hue; // wraps at 0-1 boundaries
+        inColor = hsvToRgb(hsvColor);
+    }
+
+    // Apply saturation, with the default luminance weights of MaterialX's saturate
+    if (saturation != 1.0f) {
+        float lum = 0.2722287f * inColor.r + 0.6740818f * inColor.g + 0.0536895f * inColor.b;
+        inColor.r = lum + (inColor.r - lum) * saturation;
+        inColor.g = lum + (inColor.g - lum) * saturation;
+        inColor.b = lum + (inColor.b - lum) * saturation;
+    }
+
+    // Apply gamma
+    if (gamma != 1.0f && gamma != 0.0f) {
+        float invGamma = 1.0f / gamma;
+        inColor.r = signedPow(inColor.r, invGamma);
+        inColor.g = signedPow(inColor.g, invGamma);
+        inColor.b = signedPow(inColor.b, invGamma);
+    }
+
+    // Apply lift, which leaves white unchanged, and gain
+    inColor.r = (inColor.r * (1.0f - lift) + lift) * gainVal;
+    inColor.g = (inColor.g * (1.0f - lift) + lift) * gainVal;
+    inColor.b = (inColor.b * (1.0f - lift) + lift) * gainVal;
+
+    // Apply contrast around pivot
+    if (contrast != 1.0f) {
+        inColor.r = contrastPivot + (inColor.r - contrastPivot) * contrast;
+        inColor.g = contrastPivot + (inColor.g - contrastPivot) * contrast;
+        inColor.b = contrastPivot + (inColor.b - contrastPivot) * contrast;
+    }
+
     // Apply exposure (2^value)
     if (exposure != 0.0f) {
         float exposureFactor = pow(2.0f, exposure);
@@ -86,37 +131,7 @@ colorCorrect(varying IN_TYPE inValue,
         inColor.g *= exposureFactor;
         inColor.b *= exposureFactor;
     }
-    
-    // Apply lift and gainVal
-    if (lift != 0.0f || gainVal != 1.0f) {
-        inColor.r = lift + inColor.r * gainVal;
-        inColor.g = lift + inColor.g * gainVal;
-        inColor.b = lift + inColor.b * gainVal;
-    }
-    
-    // Apply gamma correction
-    if (gamma != 1.0f && gamma > 0.0f) {
-        float invGamma = 1.0f / gamma;
-        inColor.r = max(0.0f, pow(max(0.0f, inColor.r), invGamma));
-        inColor.g = max(0.0f, pow(max(0.0f, inColor.g), invGamma));
-        inColor.b = max(0.0f, pow(max(0.0f, inColor.b), invGamma));
-    }
-    
-    // Apply contrast around pivot
-    if (contrast != 1.0f) {
-        inColor.r = contrastPivot + (inColor.r - contrastPivot) * contrast;
-        inColor.g = contrastPivot + (inColor.g - contrastPivot) * contrast;
-        inColor.b = contrastPivot + (inColor.b - contrastPivot) * contrast;
-    }
-    
-    // Apply hue and saturation adjustments in HSV space
-    if (hue != 0.0f || saturation != 1.0f) {
-        Color hsvColor = rgbToHsv(inColor);
-        hsvColor.r += hue; // Hue adjustment (wraps at 0-1 boundaries)
-        hsvColor.g *= max(0.0f, saturation); // Saturation adjustment
-        inColor = hsvToRgb(hsvColor);
-    }
-    
+
     // Set the result back to output
     outValue.r = inColor.r;
     outValue.g = inColor.g;

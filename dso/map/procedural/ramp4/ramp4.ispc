@@ -91,11 +91,12 @@ sample(const uniform Map*            uniform map,
     varying IN_TYPE valuebr = IN_EVAL(map, tls, state, valuebrAttr);
 
     const varying Vec2f texcoord = me->texcoordUseDefault ? state.mSt : evalTexcoordAttr(map, tls, state);
-    const varying float u = texcoord.x;
-    const varying float v = texcoord.y;
+    const varying float u = clamp(texcoord.x, 0.0f, 1.0f);
+    const varying float v = clamp(texcoord.y, 0.0f, 1.0f);
 
-    // Note: the v-coordinate requires an OIIO-related flip, v -> 1-v. 
-    // Instead of evaluating 1-v, we simply swap the relevant args of the bilerp() call below.
+    // Note: v = 0 is the top here, as in MaterialX 1.39.4 and before; 1.39.5 has it at the bottom.
+    // Gaffer swaps the top and bottom inputs to account for this, so the two must change together.
+    // As in MaterialX, the values hold outside 0..1.
 
     // todo: support bilerp() for color & vector types
     varying IN_TYPE out = me->disableMode ? OUT_DEFAULT : lerp(lerp(valuetl, valuetr, u), lerp(valuebl, valuebr, u), v);

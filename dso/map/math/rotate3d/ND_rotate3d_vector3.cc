@@ -48,7 +48,7 @@ ND_rotate3d_vector3::sample(const Map* self, moonray::shading::TLState *tls,
         outValue = inValue;
     } else {
         const Vec3f axis = evalVec3f(me, axisAttr, tls, state);
-        const float angle = deg2rad(evalFloat(me, amountAttr, tls, state));
+        const float angle = -deg2rad(evalFloat(me, amountAttr, tls, state)); // MaterialX rotates clockwise
         const Mat4f mat = Mat4f::rotate(axis, angle);
 
         outValue = transformVector(mat, inValue);

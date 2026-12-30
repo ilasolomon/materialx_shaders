@@ -30,8 +30,8 @@ sample(const uniform Map *            uniform  map,
         varying float sintheta, costheta;
         sincos(theta, &sintheta, &costheta);
 
-        outValue = Vec2f_ctor(inValue.x * costheta - inValue.y * sintheta,
-                              inValue.x * sintheta + inValue.y * costheta);
+        outValue = Vec2f_ctor(inValue.x * costheta + inValue.y * sintheta,
+                              inValue.y * costheta - inValue.x * sintheta);
     }
     return Color_ctor(outValue.x, outValue.y, 0.0f);
 }

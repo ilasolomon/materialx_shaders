@@ -128,6 +128,14 @@ SHADER_NAME::update()
     mIspc.disableMode = (get(disableAttr) || (getenv("DISABLE_MATERIALX_STUBS") != nullptr));
 }
 
+// Keeps the sign, as MaterialX's range does
+static Float
+signedPow(Float x, Float y)
+{
+    if (x == 0.0f) return 0.0f;
+    return x < 0.0f ? -scene_rdl2::math::pow(-x, y) : scene_rdl2::math::pow(x, y);
+}
+
 IN_TYPE
 colorCorrect(IN_TYPE inValue,
              Float hue,
@@ -144,28 +152,35 @@ colorCorrect(IN_TYPE inValue,
     // Extract RGB components for color3/color4
     Color inColor(outValue.r, outValue.g, outValue.b);
 
-    // Apply exposure (2^value)
-    if (exposure != 0.0f) {
-        Float exposureFactor = scene_rdl2::math::pow(2.0f, exposure);
-        inColor.r *= exposureFactor;
-        inColor.g *= exposureFactor;
-        inColor.b *= exposureFactor;
+    // The steps and their order are those of MaterialX's node graph
+
+    // Apply hue
+    if (hue != 0.0f) {
+        Color hsvColor = rgbToHsv(inColor);
+        hsvColor.r += hue; // wraps at 0-1 boundaries
+        inColor = hsvToRgb(hsvColor);
     }
 
-    // Apply lift and gain
-    if (lift != 0.0f || gain != 1.0f) {
-        inColor.r = lift + inColor.r * gain;
-        inColor.g = lift + inColor.g * gain;
-        inColor.b = lift + inColor.b * gain;
+    // Apply saturation, with the default luminance weights of MaterialX's saturate
+    if (saturation != 1.0f) {
+        Float lum = 0.2722287f * inColor.r + 0.6740818f * inColor.g + 0.0536895f * inColor.b;
+        inColor.r = lum + (inColor.r - lum) * saturation;
+        inColor.g = lum + (inColor.g - lum) * saturation;
+        inColor.b = lum + (inColor.b - lum) * saturation;
     }
 
-    // Apply gamma correction
-    if (gamma != 1.0f && gamma > 0.0f) {
+    // Apply gamma
+    if (gamma != 1.0f && gamma != 0.0f) {
         Float invGamma = 1.0f / gamma;
-        inColor.r = max(0.0f, scene_rdl2::math::pow(max(0.0f, inColor.r), invGamma));
-        inColor.g = max(0.0f, scene_rdl2::math::pow(max(0.0f, inColor.g), invGamma));
-        inColor.b = max(0.0f, scene_rdl2::math::pow(max(0.0f, inColor.b), invGamma));
+        inColor.r = signedPow(inColor.r, invGamma);
+        inColor.g = signedPow(inColor.g, invGamma);
+        inColor.b = signedPow(inColor.b, invGamma);
     }
+
+    // Apply lift, which leaves white unchanged, and gain
+    inColor.r = (inColor.r * (1.0f - lift) + lift) * gain;
+    inColor.g = (inColor.g * (1.0f - lift) + lift) * gain;
+    inColor.b = (inColor.b * (1.0f - lift) + lift) * gain;
 
     // Apply contrast around pivot
     if (contrast != 1.0f) {
@@ -174,12 +189,12 @@ colorCorrect(IN_TYPE inValue,
         inColor.b = contrastPivot + (inColor.b - contrastPivot) * contrast;
     }
 
-    // Apply hue and saturation adjustments in HSV space
-    if (hue != 0.0f || saturation != 1.0f) {
-        Color hsvColor = rgbToHsv(inColor);
-        hsvColor.r += hue; // Hue adjustment (wraps at 0-1 boundaries)
-        hsvColor.g *= max(0.0f, saturation); // Saturation adjustment
-        inColor = hsvToRgb(hsvColor);
+    // Apply exposure (2^value)
+    if (exposure != 0.0f) {
+        Float exposureFactor = scene_rdl2::math::pow(2.0f, exposure);
+        inColor.r *= exposureFactor;
+        inColor.g *= exposureFactor;
+        inColor.b *= exposureFactor;
     }
 
     // Set the result back to output

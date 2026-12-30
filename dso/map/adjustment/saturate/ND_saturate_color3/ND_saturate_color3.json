@@ -23,7 +23,7 @@
         },
         "attrLumaCoeffs" :
         {
-            "default" : "Rgb(0.272287f, 0.6740818f, 0.0536895f)",
+            "default" : "Rgb(0.2722287f, 0.6740818f, 0.0536895f)",
             "flags" : "FLAGS_BINDABLE",
             "name" : "lumacoeffs",
             "type" : "Rgb"

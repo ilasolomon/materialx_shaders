@@ -25,7 +25,7 @@ sample(const uniform Map *            uniform  map,
         outValue = inValue;
     } else {
         const varying Vec3f axis = evalAxisAttr(map, tls, state);
-        const varying float angle = deg2rad(evalAmountAttr(map, tls, state));
+        const varying float angle = -deg2rad(evalAmountAttr(map, tls, state)); // MaterialX rotates clockwise
         const varying Mat4f mat = Mat4f_rotate(axis, angle);
 
         outValue = transformVector(mat, inValue);

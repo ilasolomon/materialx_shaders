@@ -145,7 +145,7 @@ SHADER_NAME::sample(const Map* self, moonray::shading::TLState *tls,
     const IN_TYPE valuer = IN_EVAL(me, valuerAttr, tls, state);
 
     const Vec2f texcoord = me->mIspc.texcoordUseDefault ? state.getSt() : evalVec2f(me, texcoordAttr, tls, state);
-    const float u = texcoord.x;
+    const float u = clamp(texcoord.x, 0.0f, 1.0f);
 
     IN_TYPE out = me->mIspc.disableMode ? OUT_DEFAULT : lerp(valuel, valuer, u);
 

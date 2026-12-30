@@ -33,20 +33,14 @@ using namespace scene_rdl2::rdl2;
 #define UNIQUE_ID_min       208
 #define UNIQUE_ID_max       209
 
-// for all but atan2 the 0.0 is the default for in1
-// for non-matrix types (and atan2 isn't used with
-// matrix types)
-#if STRING_CMP(OPERATION,atan2)
-#define IN1_DEFAULT_FLOAT 1.0
-#else
+// 0.0 is the default for in1 for non-matrix types
 #define IN1_DEFAULT_FLOAT 0.0
-#endif
 
 // in2 is the identity for all operations but sometimes identity is 0.0
-// and sometimes identity is 1.0
+// and sometimes identity is 1.0. For atan2 it's inx, which is 1.0.
 #if STRING_CMP(OPERATION,multiply) || STRING_CMP(OPERATION,divide) || \
     STRING_CMP(OPERATION,modulo) || STRING_CMP(OPERATION,power) || \
-    STRING_CMP(OPERATION,safepower)
+    STRING_CMP(OPERATION,safepower) || STRING_CMP(OPERATION,atan2)
 #define IN2_DEFAULT_FLOAT 1.0
 #else
 #define IN2_DEFAULT_FLOAT 0.0
@@ -224,7 +218,8 @@ doOperation(float in1, float in2)
 #elif STRING_CMP(OPERATION,divide)
     return in1 / in2;
 #elif STRING_CMP(OPERATION,modulo)
-    return scene_rdl2::math::fmod(in1, in2);
+    // takes the sign of in2, unlike fmod()
+    return in2 == 0.0f ? 0.0f : in1 - in2 * scene_rdl2::math::floor(in1 / in2);
 #elif STRING_CMP(OPERATION,atan2)
     return scene_rdl2::math::atan2(in1, in2);
 #elif STRING_CMP(OPERATION,power)

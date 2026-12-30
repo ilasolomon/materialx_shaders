@@ -143,7 +143,7 @@ SHADER_NAME::sample(const Map* self, moonray::shading::TLState *tls,
         outValue = inValue;
     } else {
 #if STRING_CMP(VARIANT,vector2M3)
-        outValue = asVec2f(transformVector(matValue, asVec3f(inValue)));
+        outValue = asVec2f(transformVector(matValue, Vec3f(inValue.x, inValue.y, 1.0f))); // 1 applies the translation
 #elif STRING_CMP(VARIANT,vector3)
         outValue = transformVector(matValue, inValue);
 #elif STRING_CMP(VARIANT,vector3M4)

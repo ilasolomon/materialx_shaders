@@ -224,6 +224,15 @@ SHADER_NAME::update()
         wrapT = moonray::shading::WrapType::Clamp;
     }
 
+    // A UDIM set has its tiles outside 0..1, so these modes don't apply to it
+    const bool isUdim = get(fileAttr).find("<UDIM>") != std::string::npos;
+    if (!isUdim) {
+        if (mIspc.mUAddressMode == ispc::MIRROR) wrapS = moonray::shading::WrapType::Mirror;
+        if (mIspc.mVAddressMode == ispc::MIRROR) wrapT = moonray::shading::WrapType::Mirror;
+    }
+    mIspc.mUConstant = !isUdim && mIspc.mUAddressMode == ispc::CONSTANT;
+    mIspc.mVConstant = !isUdim && mIspc.mVAddressMode == ispc::CONSTANT;
+
     // Update BasicTexture and make sure it is valid
     if (hasChanged(fileAttr) || hasChanged(attrGamma) ||
         hasChanged(uaddressmodeAttr) ||
@@ -314,6 +323,21 @@ SHADER_NAME::sample(const Map* self,
         texcoordValue = state.getSt();
     } else {
         texcoordValue = evalVec2f(me, texcoordAttr, tls, state);
+    }
+
+    if ((me->mIspc.mUConstant && (texcoordValue.x < 0.0f || texcoordValue.x > 1.0f)) ||
+        (me->mIspc.mVConstant && (texcoordValue.y < 0.0f || texcoordValue.y > 1.0f))) {
+        const IN_TYPE d = CONCAT2(eval,IN_TYPE)(me, defaultAttr, tls, state);
+#if STRING_CMP(IN_TYPE,Float)
+        *sample = Color(d, d, d);
+#elif STRING_CMP(IN_TYPE,Vec2f)
+        *sample = Color(d.x, d.y, 0.0f);
+#elif STRING_CMP(IN_TYPE,Vec3f)
+        *sample = Color(d.x, d.y, d.z);
+#else
+        *sample = d;
+#endif
+        return;
     }
 
     float derivatives[4];

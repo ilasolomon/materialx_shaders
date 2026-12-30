@@ -301,7 +301,7 @@ SHADER_NAME::sample(const Map* self,
 
     const Vec2f tiling = evalVec2f(me, uvtilingAttr, tls, state);
     const Vec2f offset = evalVec2f(me, uvoffsetAttr, tls, state);
-    Vec2f st = texcoordValue * tiling + offset;
+    Vec2f st = texcoordValue * tiling - offset;
     Color4 tx;
 
     if (me->mUdimTexture) {

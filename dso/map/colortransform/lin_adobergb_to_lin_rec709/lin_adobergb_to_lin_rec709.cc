@@ -106,9 +106,11 @@ SHADER_NAME::update()
 IN_TYPE
 doLinAdobergbToLinRec709(IN_TYPE inValue)
 {
-    // Adobe RGB (1998) and Rec.709/sRGB share the same primaries (both D65 white point)
-    // When both are already linear, they are identical - no transformation needed
-    return inValue;
+    // The primaries differ in green. Row vector times MaterialX's matrix.
+    IN_TYPE outValue = inValue;
+    outValue.r = 1.39835574f * inValue.r - 0.398355744f * inValue.g;
+    outValue.b = 1.04292899f * inValue.b - 0.0429289893f * inValue.g;
+    return outValue;
 }
 
 void
