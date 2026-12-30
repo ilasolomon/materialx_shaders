@@ -9,7 +9,7 @@
 		},
 		"inAttr" : 
 		{
-			"default" : "Vec3f(0.0f,0.0f,0.0f)",
+			"default" : "Vec3f(1.0f, 1.0f, 1.0f)",
 			"flags" : "FLAGS_BINDABLE",
 			"name" : "in",
 			"type" : "Vec3f"

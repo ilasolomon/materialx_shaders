@@ -71,25 +71,25 @@ using namespace scene_rdl2::rdl2;
 
 #elif STRING_CMP(VARIANT,color4_color3)
 #define IN_TYPE Rgba
-#define IN_DEFAULT Rgba(0.0,0.0,0.0,1.0)
+#define IN_DEFAULT Rgba(0.0,0.0,0.0,0.0)
 #define OUT_TYPE Color
 #define OUT_ATTRIBUTE_TYPE TYPE_RGB
 
 #elif STRING_CMP(VARIANT,color4_vector2)
 #define IN_TYPE Rgba
-#define IN_DEFAULT Rgba(0.0,0.0,0.0,1.0)
+#define IN_DEFAULT Rgba(0.0,0.0,0.0,0.0)
 #define OUT_TYPE Vec2f
 #define OUT_ATTRIBUTE_TYPE TYPE_RGB
 
 #elif STRING_CMP(VARIANT,color4_vector3)
 #define IN_TYPE Rgba
-#define IN_DEFAULT Rgba(0.0,0.0,0.0,1.0)
+#define IN_DEFAULT Rgba(0.0,0.0,0.0,0.0)
 #define OUT_TYPE Vec3f
 #define OUT_ATTRIBUTE_TYPE TYPE_VEC3F
 
 #elif STRING_CMP(VARIANT,color4_vector4)
 #define IN_TYPE Rgba
-#define IN_DEFAULT Rgba(0.0,0.0,0.0,1.0)
+#define IN_DEFAULT Rgba(0.0,0.0,0.0,0.0)
 #define OUT_TYPE Vec4f
 #define OUT_ATTRIBUTE_TYPE TYPE_VEC4F
 
@@ -143,25 +143,25 @@ using namespace scene_rdl2::rdl2;
 
 #elif STRING_CMP(VARIANT,vector4_color3)
 #define IN_TYPE Vec4f
-#define IN_DEFAULT Vec4f(0.0,0.0,0.0,1.0)
+#define IN_DEFAULT Vec4f(0.0,0.0,0.0,0.0)
 #define OUT_TYPE Color
 #define OUT_ATTRIBUTE_TYPE TYPE_RGB
 
 #elif STRING_CMP(VARIANT,vector4_color4)
 #define IN_TYPE Vec4f
-#define IN_DEFAULT Vec4f(0.0,0.0,0.0,1.0)
+#define IN_DEFAULT Vec4f(0.0,0.0,0.0,0.0)
 #define OUT_TYPE Rgba
 #define OUT_ATTRIBUTE_TYPE TYPE_RGBA
 
 #elif STRING_CMP(VARIANT,vector4_vector2)
 #define IN_TYPE Vec4f
-#define IN_DEFAULT Vec4f(0.0,0.0,0.0,1.0)
+#define IN_DEFAULT Vec4f(0.0,0.0,0.0,0.0)
 #define OUT_TYPE Vec2f
 #define OUT_ATTRIBUTE_TYPE TYPE_RGB
 
 #elif STRING_CMP(VARIANT,vector4_vector3)
 #define IN_TYPE Vec4f
-#define IN_DEFAULT Vec4f(0.0,0.0,0.0,1.0)
+#define IN_DEFAULT Vec4f(0.0,0.0,0.0,0.0)
 #define OUT_TYPE Vec3f
 #define OUT_ATTRIBUTE_TYPE TYPE_RGB
 

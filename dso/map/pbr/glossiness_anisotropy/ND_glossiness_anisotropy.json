@@ -17,7 +17,7 @@
 		},
 		"glossinessAttr" : 
 		{
-			"default" : "0.0f",
+			"default" : "1.0f",
 			"flags" : "FLAGS_BINDABLE",
 			"min" : "0.0",
 			"name" : "glossiness",

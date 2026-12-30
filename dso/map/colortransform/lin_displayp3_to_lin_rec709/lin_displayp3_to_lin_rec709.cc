@@ -19,7 +19,7 @@ using namespace scene_rdl2::rdl2;
 #define OUT_TYPE TYPE_RGB
 #elif STRING_CMP(VARIANT,color4)
 #define IN_TYPE Rgba
-#define IN_DEFAULT Rgba(IN_DEFAULT_FLOAT,IN_DEFAULT_FLOAT,IN_DEFAULT_FLOAT,IN_DEFAULT_FLOAT)
+#define IN_DEFAULT Rgba(IN_DEFAULT_FLOAT,IN_DEFAULT_FLOAT,IN_DEFAULT_FLOAT,1.0f)
 #define OUT_TYPE TYPE_RGBA
 #elif defined(VARIANT)
 #error VARIANT is set to an invalid value

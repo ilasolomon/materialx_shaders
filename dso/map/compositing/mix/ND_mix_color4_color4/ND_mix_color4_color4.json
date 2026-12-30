@@ -23,7 +23,7 @@
         },
         "mixAttr" : 
         {
-            "default" : "Rgba(0.0f, 0.0f, 0.0f,0.0f)",
+            "default" : "Rgba(0.0f, 0.0f, 0.0f, 0.0f)",
             "flags" : "FLAGS_BINDABLE",
             "name" : "mix",
             "type" : "Rgba"

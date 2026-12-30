@@ -30,7 +30,7 @@
         },
         "uvtilingAttr" : 
         {
-            "default" : "Vec2f(0.0f, 0.0f)",
+            "default" : "Vec2f(1.0f, 1.0f)",
             "flags" : "FLAGS_BINDABLE",
             "name" : "uvtiling",
             "type" : "Vec2f"

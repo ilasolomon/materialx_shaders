@@ -24,7 +24,7 @@
         },
         "saturationlowAttr" : 
         {
-            "default" : "0.0f",
+            "default" : "0.825f",
             "flags" : "FLAGS_BINDABLE",
             "name" : "saturationlow",
             "type" : "Float"
@@ -38,7 +38,7 @@
         },
         "brightnesslowAttr" : 
         {
-            "default" : "0.0f",
+            "default" : "1.0f",
             "flags" : "FLAGS_BINDABLE",
             "name" : "brightnesslow",
             "type" : "Float"

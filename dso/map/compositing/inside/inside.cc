@@ -112,7 +112,7 @@ SHADER_NAME::sample(const Map* self,
     const IN_TYPE inValue = IN_EVAL(me, inAttr, tls, state);
     const float maskValue = evalFloat(me, maskAttr, tls, state);
 
-    const IN_TYPE outValue = me->mIspc.disableMode ? inValue : (1.0f - maskValue) * inValue;
+    const IN_TYPE outValue = me->mIspc.disableMode ? inValue : maskValue * inValue;
 
 #if STRING_CMP(IN_TYPE,Float)
     *sample = Color(outValue, outValue, outValue);

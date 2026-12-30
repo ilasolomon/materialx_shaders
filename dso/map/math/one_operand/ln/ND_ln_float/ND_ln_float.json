@@ -9,7 +9,7 @@
 		},
 		"inAttr" : 
 		{
-			"default" : "0.0f",
+			"default" : "1.0f",
 			"flags" : "FLAGS_BINDABLE",
 			"name" : "in",
 			"type" : "Float"

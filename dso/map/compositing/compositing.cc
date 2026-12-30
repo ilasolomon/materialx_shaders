@@ -41,9 +41,18 @@ using namespace scene_rdl2::rdl2;
 #define UNIQUE_ID_unpremult    316
 #define UNIQUE_ID_mix          317
 
-// All compositing nodes have the same defaults
+// All compositing nodes have the same defaults, except mix, premult and unpremult
 #define IN_DEFAULT_FLOAT 0.0
+#if STRING_CMP(OPERATION,mix)
+#define MIX_DEFAULT_FLOAT 0.0
+#else
 #define MIX_DEFAULT_FLOAT 1.0
+#endif
+#if STRING_CMP(OPERATION,premult) || STRING_CMP(OPERATION,unpremult)
+#define IN_DEFAULT_ALPHA 1.0
+#else
+#define IN_DEFAULT_ALPHA IN_DEFAULT_FLOAT
+#endif
 
 //
 // Configure the variants, starting with FG and BG
@@ -68,7 +77,7 @@ using namespace scene_rdl2::rdl2;
 #elif STRING_CMP(VARIANT,color4)
 
 #define IN_TYPE Rgba
-#define IN_DEFAULT Rgba(IN_DEFAULT_FLOAT,IN_DEFAULT_FLOAT,IN_DEFAULT_FLOAT,IN_DEFAULT_FLOAT)
+#define IN_DEFAULT Rgba(IN_DEFAULT_FLOAT,IN_DEFAULT_FLOAT,IN_DEFAULT_FLOAT,IN_DEFAULT_ALPHA)
 #define MIX_TYPE Float
 #define MIX_DEFAULT MIX_DEFAULT_FLOAT
 #define OUT_TYPE TYPE_RGBA
@@ -84,7 +93,7 @@ using namespace scene_rdl2::rdl2;
 #elif STRING_CMP(VARIANT,color4_color4)
 
 #define IN_TYPE Rgba
-#define IN_DEFAULT Rgba(IN_DEFAULT_FLOAT,IN_DEFAULT_FLOAT,IN_DEFAULT_FLOAT,IN_DEFAULT_FLOAT)
+#define IN_DEFAULT Rgba(IN_DEFAULT_FLOAT,IN_DEFAULT_FLOAT,IN_DEFAULT_FLOAT,IN_DEFAULT_ALPHA)
 #define MIX_TYPE Rgba
 #define MIX_DEFAULT Rgba(MIX_DEFAULT_FLOAT,MIX_DEFAULT_FLOAT,MIX_DEFAULT_FLOAT,MIX_DEFAULT_FLOAT)
 #define OUT_TYPE TYPE_RGBA

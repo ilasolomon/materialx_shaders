@@ -62,7 +62,7 @@ MTLX_ATTR_DECLARE_END
 MTLX_ATTR_DEFINE_BEGIN
     disableAttr = sceneClass.declareAttribute<Bool>("disable", 0, FLAGS_NONE, INTERFACE_GENERIC, {});
     inAttr = sceneClass.declareAttribute<IN_TYPE>("in", IN_DEFAULT, FLAGS_BINDABLE, INTERFACE_GENERIC, {});
-    maskAttr = sceneClass.declareAttribute<Float>("mask", 1.0, FLAGS_BINDABLE, INTERFACE_GENERIC, {});
+    maskAttr = sceneClass.declareAttribute<Float>("mask", 0.0, FLAGS_BINDABLE, INTERFACE_GENERIC, {});
 MTLX_ATTR_DEFINE_END
 
 //
@@ -110,7 +110,7 @@ SHADER_NAME::sample(const Map* self,
     const IN_TYPE inValue = IN_EVAL(me, inAttr, tls, state);
     const float maskValue = evalFloat(me, maskAttr, tls, state);
 
-    const IN_TYPE outValue = me->mIspc.disableMode ? inValue : maskValue * inValue;
+    const IN_TYPE outValue = me->mIspc.disableMode ? inValue : (1.0f - maskValue) * inValue;
 
 #if STRING_CMP(IN_TYPE,Float)
     *sample = Color(outValue, outValue, outValue);

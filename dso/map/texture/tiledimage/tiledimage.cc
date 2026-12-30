@@ -124,7 +124,7 @@ MTLX_ATTR_DEFINE_BEGIN
     texcoordAttr = sceneClass.declareAttribute<Vec2f>("texcoord", FLAGS_BINDABLE, INTERFACE_GENERIC, {});
         sceneClass.setMetadata(texcoordAttr, "label", "Texture Coordinates");
     uvoffsetAttr = sceneClass.declareAttribute<Vec2f>("uvoffset", FLAGS_BINDABLE, INTERFACE_GENERIC, {});
-    uvtilingAttr = sceneClass.declareAttribute<Vec2f>("uvtiling", FLAGS_BINDABLE, INTERFACE_GENERIC, {});
+    uvtilingAttr = sceneClass.declareAttribute<Vec2f>("uvtiling", Vec2f(1.0f, 1.0f), FLAGS_BINDABLE, INTERFACE_GENERIC, {});
 MTLX_ATTR_DEFINE_END
 
 

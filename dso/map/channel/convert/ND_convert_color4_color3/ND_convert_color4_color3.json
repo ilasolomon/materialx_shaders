@@ -3,7 +3,7 @@
 	{
 		"inAttr" : 
 		{
-			"default" : "Rgba(1.0f, 1.0f, 1.0f, 1.0f)",
+			"default" : "Rgba(0.0f, 0.0f, 0.0f, 0.0f)",
 			"flags" : "FLAGS_BINDABLE",
 			"name" : "in",
 			"type" : "Rgba"

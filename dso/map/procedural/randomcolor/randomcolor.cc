@@ -66,9 +66,9 @@ MTLX_ATTR_DEFINE_BEGIN
     inAttr             = sceneClass.declareAttribute<IN_TYPE>("in",             IN_DEFAULT, FLAGS_BINDABLE, INTERFACE_GENERIC, {});
     huelowAttr         = sceneClass.declareAttribute<Float>  ("huelow",         0.0f,       FLAGS_BINDABLE, INTERFACE_GENERIC, {});
     huehighAttr        = sceneClass.declareAttribute<Float>  ("huehigh",        1.0f,       FLAGS_BINDABLE, INTERFACE_GENERIC, {});
-    saturationlowAttr  = sceneClass.declareAttribute<Float>  ("saturationlow",  0.0f,       FLAGS_BINDABLE, INTERFACE_GENERIC, {});
+    saturationlowAttr  = sceneClass.declareAttribute<Float>  ("saturationlow",  0.825f,     FLAGS_BINDABLE, INTERFACE_GENERIC, {});
     saturationhighAttr = sceneClass.declareAttribute<Float>  ("saturationhigh", 1.0f,       FLAGS_BINDABLE, INTERFACE_GENERIC, {});
-    brightnesslowAttr  = sceneClass.declareAttribute<Float>  ("brightnesslow",  0.0f,       FLAGS_BINDABLE, INTERFACE_GENERIC, {});
+    brightnesslowAttr  = sceneClass.declareAttribute<Float>  ("brightnesslow",  1.0f,       FLAGS_BINDABLE, INTERFACE_GENERIC, {});
     brightnesshighAttr = sceneClass.declareAttribute<Float>  ("brightnesshigh", 1.0f,       FLAGS_BINDABLE, INTERFACE_GENERIC, {});
     seedAttr           = sceneClass.declareAttribute<Int>    ("seed",           0,          FLAGS_BINDABLE, INTERFACE_GENERIC, {});
 MTLX_ATTR_DEFINE_END

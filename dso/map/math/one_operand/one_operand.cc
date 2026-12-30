@@ -35,6 +35,13 @@ using namespace scene_rdl2::rdl2;
 #define UNIQUE_ID_sign   211
 #define UNIQUE_ID_exp    212
 
+// In MaterialX, the input of ln defaults to 1
+#if STRING_CMP(OPERATION,ln)
+#define IN_DEFAULT_FLOAT 1.0
+#else
+#define IN_DEFAULT_FLOAT 0.0
+#endif
+
 //
 // Configure the variants
 // The output type is always the same as IN
@@ -46,32 +53,32 @@ using namespace scene_rdl2::rdl2;
 
 #elif STRING_CMP(VARIANT,float)
 #define IN_TYPE Float
-#define IN_DEFAULT 0.0
+#define IN_DEFAULT IN_DEFAULT_FLOAT
 #define OUT_TYPE TYPE_RGB
 
 #elif STRING_CMP(VARIANT,vector2)
 #define IN_TYPE Vec2f
-#define IN_DEFAULT Vec2f(0.0,0.0)
+#define IN_DEFAULT Vec2f(IN_DEFAULT_FLOAT,IN_DEFAULT_FLOAT)
 #define OUT_TYPE TYPE_RGB
 
 #elif STRING_CMP(VARIANT,vector3)
 #define IN_TYPE Vec3f
-#define IN_DEFAULT Vec3f(0.0,0.0,0.0)
+#define IN_DEFAULT Vec3f(IN_DEFAULT_FLOAT,IN_DEFAULT_FLOAT,IN_DEFAULT_FLOAT)
 #define OUT_TYPE TYPE_RGB
 
 #elif STRING_CMP(VARIANT,vector4)
 #define IN_TYPE Vec4f
-#define IN_DEFAULT Vec4f(0.0,0.0,0.0,0.0)
+#define IN_DEFAULT Vec4f(IN_DEFAULT_FLOAT,IN_DEFAULT_FLOAT,IN_DEFAULT_FLOAT,IN_DEFAULT_FLOAT)
 #define OUT_TYPE TYPE_VEC4F
 
 #elif STRING_CMP(VARIANT,color3)
 #define IN_TYPE Color
-#define IN_DEFAULT Color(0.0,0.0,0.0)
+#define IN_DEFAULT Color(IN_DEFAULT_FLOAT,IN_DEFAULT_FLOAT,IN_DEFAULT_FLOAT)
 #define OUT_TYPE TYPE_RGB
 
 #elif STRING_CMP(VARIANT,color4)
 #define IN_TYPE Rgba
-#define IN_DEFAULT Rgba(0.0,0.0,0.0,0.0)
+#define IN_DEFAULT Rgba(IN_DEFAULT_FLOAT,IN_DEFAULT_FLOAT,IN_DEFAULT_FLOAT,IN_DEFAULT_FLOAT)
 #define OUT_TYPE TYPE_RGBA
 
 #elif defined(VARIANT)

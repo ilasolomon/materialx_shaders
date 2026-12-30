@@ -63,7 +63,7 @@ sample(const uniform Map*            uniform map,
     const varying IN_TYPE inValue = IN_EVAL(map, tls, state, inAttr);
     const varying float maskValue = evalFloat(map, tls, state, maskAttr);
 
-    const varying IN_TYPE outValue = me->disableMode ? inValue : (1.0 - maskValue) * inValue;
+    const varying IN_TYPE outValue = me->disableMode ? inValue : maskValue * inValue;
 
 #if STRING_CMP(IN_TYPE,Float)
     return Color_ctor(outValue, outValue, outValue);

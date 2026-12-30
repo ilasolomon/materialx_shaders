@@ -23,7 +23,7 @@
         },
         "value1Attr" : 
         {
-            "default" : "0.0f",
+            "default" : "1.0f",
             "flags" : "FLAGS_BINDABLE",
             "name" : "value1",
             "type" : "Float"

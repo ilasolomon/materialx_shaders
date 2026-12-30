@@ -106,6 +106,13 @@ using namespace scene_rdl2::rdl2;
 #error VARIANT is set to an invalid value
 #endif
 
+// In MaterialX, value1 defaults to 1 for ifgreater and ifgreatereq
+#if STRING_CMP(OPERATION,ifgreater) || STRING_CMP(OPERATION,ifgreatereq)
+#define VALUE1_DEFAULT 1
+#else
+#define VALUE1_DEFAULT VALUE_DEFAULT
+#endif
+
 #define VALUE_EVAL CONCAT2(eval,VALUE_TYPE)
 
 #include <moonray/rendering/shading/MapApi.h>
@@ -138,7 +145,7 @@ MTLX_ATTR_DEFINE_BEGIN
     disableAttr = sceneClass.declareAttribute<Bool>("disable", 0, FLAGS_NONE, INTERFACE_GENERIC, {});
     in1Attr = sceneClass.declareAttribute<IN_TYPE>("in1", IN_DEFAULT, FLAGS_BINDABLE, INTERFACE_GENERIC, {});
     in2Attr = sceneClass.declareAttribute<IN_TYPE>("in2", IN_DEFAULT, FLAGS_BINDABLE, INTERFACE_GENERIC, {});
-    value1Attr = sceneClass.declareAttribute<VALUE_TYPE>("value1", VALUE_DEFAULT, FLAGS_BINDABLE, INTERFACE_GENERIC, {});
+    value1Attr = sceneClass.declareAttribute<VALUE_TYPE>("value1", VALUE1_DEFAULT, FLAGS_BINDABLE, INTERFACE_GENERIC, {});
     value2Attr = sceneClass.declareAttribute<VALUE_TYPE>("value2", VALUE_DEFAULT, FLAGS_BINDABLE, INTERFACE_GENERIC, {});
 MTLX_ATTR_DEFINE_END
 
